@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECE06</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+:root{--pink:#e76b9e;--deep:#913d65;--pale:#fff1f6;--line:#f3cddd}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fa,#ffe8f1);font-family:Kanit, sans-serif;color:#71334f}
+main{max-width:900px;margin:auto;padding:22px 16px 45px}
+.hero{background:linear-gradient(135deg,#f8b7d0,#fbd3e2);border-radius:28px;padding:28px 24px;text-align:center;box-shadow:0 10px 28px #d88ba522}
+.pill{display:inline-block;background:#fff8fb;color:#b34e7a;border-radius:99px;padding:5px 13px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(27px,5vw,42px);margin:12px 0 4px;color:#873858}.hero p{margin:4px auto 0;max-width:560px}
+.flowers{font-size:35px;margin-top:12px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0 22px}
+.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:10px 22px;text-align:center;min-width:125px}
+.stat b{display:block;color:var(--pink);font-size:24px}.stat span{font-size:12px;color:#9b6680}
+.toolbar{display:flex;gap:10px;align-items:center;margin:20px 0 14px}
+input{width:100%;border:1px solid var(--line);border-radius:15px;padding:14px 16px;font:inherit;background:#fff;outline:none;color:var(--deep)}
+input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f7c8dc66}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:21px;padding:17px;box-shadow:0 5px 16px #d98ba512}
+.kid{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px dashed #f0cddd}
+.avatar{width:45px;height:45px;display:grid;place-items:center;background:#ffe3ef;border-radius:50%;font-size:24px}
+small{color:#ae6d89}h2{margin:0;font-size:20px;color:#853b60}.seniors{padding-top:12px}.label{display:block;margin-bottom:8px;font-weight:500;color:#a34d73}
+.ig{display:flex;align-items:center;gap:10px;text-decoration:none;color:#8e3e63;background:#fff3f8;border:1px solid #f6d6e3;padding:10px 11px;border-radius:13px;margin-top:8px;transition:.18s}
+.ig:hover{background:#ffe4ef;transform:translateY(-1px);border-color:#e99cba}
+.igicon{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#f8b7d0,#f4d3e5);display:grid;place-items:center;font-size:23px;color:#9a3d6c}
+.ig small{display:block;font-size:12px}.arrow{margin-left:auto;font-size:20px;color:#c35c8a}
+.note{text-align:center;color:#a36d84;font-size:12px;margin:22px 0 0}
+.empty{display:none;text-align:center;background:#fff;border-radius:18px;padding:25px;color:#a36d84}
+@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:14px 12px 32px}.hero{padding:24px 16px}.toolbar{margin-top:16px}}
+
+.navbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.navbtn{border:1px solid #efbfd2;background:#fff;color:#974568;border-radius:999px;padding:11px 19px;font:inherit;font-weight:500;cursor:pointer}
+.navbtn.active,.navbtn:hover{background:#e978a6;color:#fff;border-color:#e978a6}
+.view{display:none}.view.active{display:block}
+.question-hero{background:linear-gradient(135deg,#fff,#ffeaf2);border:1px solid #f3cddd;border-radius:22px;padding:20px;margin:12px 0 16px;text-align:center}
+.question-hero h2{font-size:24px;margin:0 0 5px}.question-hero p{margin:0;color:#a36d84}
+.qtools{display:flex;gap:10px;margin:14px 0}
+.qgroup{background:#fff;border:1px solid #f3cddd;border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 5px 16px #d98ba512}
+.qgroup h3{margin:0 0 12px;color:#a34d73;font-size:19px}
+.qitem{display:flex;gap:11px;padding:11px 2px;border-top:1px dashed #f4d9e4;align-items:flex-start;color:#70405a;line-height:1.65}
+.qnum{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#ffe5ef;color:#b24f7a;font-size:13px;font-weight:600}
+.qhint{font-size:13px;color:#a36d84;background:#fff6fa;padding:12px 14px;border-radius:14px;margin-top:14px}
+.qempty{display:none;text-align:center;padding:20px;color:#a36d84;background:white;border-radius:16px}
+@media(max-width:620px){.qtools{flex-direction:column}.qgroup{padding:14px}}
+</style></head>
+<body><main>
+<header class="hero"><span class="pill">ECE06 CLUB</span><h1>🌸 ห้องเรียนบัดดี้คนเก่ง</h1>
+<p>เตรียมพร้อมสู่รั้วมหาวิทยาลัยไปด้วยกัน! พี่ ๆ พร้อมเป็นที่ปรึกษาและส่งกำลังใจให้น้อง ๆ 💗</p>
+<div class="flowers">🧸 🌷 ⭐ 🌈</div></header>
+<section class="stats"><div class="stat"><b>13</b><span>คู่น้องบัดดี้</span></div><div class="stat"><b>17</b><span>พี่ที่ปรึกษา</span></div><div class="stat"><b>♡</b><span>กำลังใจเต็มร้อย</span></div></section>
+
+<nav class="navbar" aria-label="เมนูหลัก">
+<button class="navbtn active" id="showBuddies" type="button">🌷 รายชื่อน้องและพี่บัดดี้</button>
+<button class="navbtn" id="showQuestions" type="button">📚 ดูตัวอย่างคำถามสัมภาษณ์</button>
+</nav>
+<section class="view active" id="buddyView">
+<div class="toolbar"><input id="search" type="search" placeholder="🔍 ค้นหาชื่อน้องหรือชื่อพี่บัดดี้..." aria-label="ค้นหารายชื่อ"></div>
+<section class="grid" id="cards"><article class="card" data-search="น้องอ๊อฟ พี่เตย toeynuth พี่สมายด์ s_mmi.le">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องอ๊อฟ</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/toeynuth/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่เตย ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่เตย</b><small>@toeynuth</small></span><span class="arrow">↗</span></a><a class="ig" href="https://www.instagram.com/s_mmi.le/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่สมายด์ ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่สมายด์</b><small>@s_mmi.le</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องนิว พี่พริกไทย _priggthaaiii พี่อุ๋งอิ๋ง aingaa_">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องนิว</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/_priggthaaiii/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่พริกไทย ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่พริกไทย</b><small>@_priggthaaiii</small></span><span class="arrow">↗</span></a><a class="ig" href="https://www.instagram.com/aingaa_/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่อุ๋งอิ๋ง ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่อุ๋งอิ๋ง</b><small>@aingaa_</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องปราง พี่พรีม missrsonx พี่โอปอ little___opal">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องปราง</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/missrsonx/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่พรีม ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่พรีม</b><small>@missrsonx</small></span><span class="arrow">↗</span></a><a class="ig" href="https://www.instagram.com/little__opal/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่โอปอ ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่โอปอ</b><small>@little___opal</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องโยเกิร์ต พี่เอิร์น earnnnnx_">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องโยเกิร์ต</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/earnnnnx_/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่เอิร์น ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่เอิร์น</b><small>@earnnnnx_</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องแทนคุณ พี่พีพี pp_saej">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องแทนคุณ</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/pp_saej/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่พีพี ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่พีพี</b><small>@pp_saej</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องใบเตย krittamuk พี่เบล b_elllyyy">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องใบเตย Krittamuk</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/b_elllyyy/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่เบล ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่เบล</b><small>@b_elllyyy</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้อง chatrapat พี่ปอยด้าย poydai_day">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้อง Chatrapat</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/poydai_day/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่ปอยด้าย ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่ปอยด้าย</b><small>@poydai_day</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องงามตา พี่พลอยใส ypalice._">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องงามตา</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/ypalice._/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่พลอยใส ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่พลอยใส</b><small>@ypalice._</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องต้นข้าว พี่กุ๊กไก่ kkcloudie">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องต้นข้าว</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/kkcloudie/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่กุ๊กไก่ ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่กุ๊กไก่</b><small>@kkcloudie</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องแก้ม พี่เนเน่ nenejunggggg">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องแก้ม</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/nenejunggggg/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่เนเน่ ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่เนเน่</b><small>@nenejunggggg</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องเอย พี่นาโน imnxno_">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องเอย</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/imnxno_/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่นาโน ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่นาโน</b><small>@imnxno_</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องเชอรี่ พี่เมย paweethida_17">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องเชอรี่</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/paweethida_17/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่เมย ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่เมย</b><small>@paweethida_17</small></span><span class="arrow">↗</span></a></div>
+    </article><article class="card" data-search="น้องใบเตย suttipon พี่ออมสิน phadtranitkz_">
+      <div class="kid"><span class="avatar">🐰</span><div><small>น้องคนเก่ง</small><h2>น้องใบเตย Suttipon</h2></div></div>
+      <div class="seniors"><small class="label">💗 พี่บัดดี้ที่ปรึกษา</small><a class="ig" href="https://www.instagram.com/phadtranitkz_/" target="_blank" rel="noopener noreferrer" aria-label="ติดต่อ พี่ออมสิน ทาง Instagram">
+        <span class="igicon">◎</span><span><b>ติดต่อพี่ออมสิน</b><small>@phadtranitkz_</small></span><span class="arrow">↗</span></a></div>
+    </article></section>
+</section><section class="view" id="questionView"><div class="question-hero"><h2>🎀 คลังคำถามสัมภาษณ์รอบ Portfolio</h2><p>รวมแนวคำถามจากประสบการณ์รุ่นพี่ สำหรับฝึกคิดและเตรียมตัวก่อนเข้าห้องสัมภาษณ์</p></div><div class="qtools"><input id="questionSearch" type="search" placeholder="🔍 ค้นหาคำถาม เช่น ทำไมอยากเป็นครู / ปฐมวัย..." aria-label="ค้นหาคำถาม"></div><div id="questionGroups"><div class="qgroup"><h3>💗 1. คำถามแนะนำตัวและแรงบันดาลใจ</h3><div class="qitem"><span class="qnum">1</span><span>แนะนำตัวเอง</span></div><div class="qitem"><span class="qnum">2</span><span>ทำไมถึงอยากเรียนครู / ทำไมอยากเรียนสาขานี้</span></div><div class="qitem"><span class="qnum">3</span><span>ทำไมถึงเลือกมหาวิทยาลัยนี้</span></div><div class="qitem"><span class="qnum">4</span><span>ครูที่ดีควรเป็นแบบไหน</span></div><div class="qitem"><span class="qnum">5</span><span>จุดเด่นและจุดด้อยของตัวเองคืออะไร</span></div><div class="qitem"><span class="qnum">6</span><span>คุณคิดว่าคุณสมบัติของคุณมีดีกว่าคนอื่นอย่างไร</span></div><div class="qitem"><span class="qnum">7</span><span>ถ้าคุณไม่ผ่านคุณจะเสียใจไหม แล้วคุณจะทำอะไรต่อ</span></div><div class="qitem"><span class="qnum">8</span><span>สมัครสาขาอื่นไว้บ้างไหม</span></div><div class="qitem"><span class="qnum">9</span><span>ถ้าสามารถเปลี่ยนแปลงอนาคตของการศึกษาได้ อยากให้ไปในทิศทางไหน</span></div><div class="qitem"><span class="qnum">10</span><span>รู้ไหมว่าสายนี้เหนื่อย แม่หนูเป็นครูแต่หนูก็ยังมุ่งมั่นที่จะเรียนสายนี้ไหม</span></div></div><div class="qgroup"><h3>🧸 2. ความรู้เกี่ยวกับคณะ สาขา และวิชาชีพครู</h3><div class="qitem"><span class="qnum">1</span><span>ข้อมูลของคณะ (ศึกษามาดี ๆ จำให้ได้ เช่น อธิการบดีคณะศึกษาศาสตร์คือใคร และข้อมูลสำคัญของคณะ)</span></div><div class="qitem"><span class="qnum">2</span><span>รู้ไหมว่าสาขานี้เรียนเกี่ยวกับอะไรบ้าง</span></div><div class="qitem"><span class="qnum">3</span><span>การศึกษาขั้นพื้นฐานประมาณมีอะไรถึงอะไร</span></div><div class="qitem"><span class="qnum">4</span><span>เด็กปฐมวัยนี้อยู่ช่วงไหนถึงช่วงไหน</span></div><div class="qitem"><span class="qnum">5</span><span>ปฐมวัยเรียนเกี่ยวกับอะไร</span></div><div class="qitem"><span class="qnum">6</span><span>ระหว่างปฐมวัยและประถมศึกษาชอบอะไรมากกว่ากัน</span></div><div class="qitem"><span class="qnum">7</span><span>ปฐมวัยกับประถมศึกษามีความแตกต่างกันอย่างไร</span></div><div class="qitem"><span class="qnum">8</span><span>เด็กปฐมวัยและประถมควรมีทักษะอะไร</span></div><div class="qitem"><span class="qnum">9</span><span>พัฒนาการ 4 ด้านตามหลักสูตร 68 มีอะไรบ้าง</span></div><div class="qitem"><span class="qnum">10</span><span>การบูรณาการคืออะไร</span></div><div class="qitem"><span class="qnum">11</span><span>คำถาม 8 กลุ่มสาระมีอะไรบ้าง และแต่ละกลุ่มมีวิชาอะไร</span></div><div class="qitem"><span class="qnum">12</span><span>เรียนสายวิทย์–คณิตมา จะประยุกต์ใช้กับการเรียนการสอนได้อย่างไร</span></div><div class="qitem"><span class="qnum">13</span><span>ครูในศตวรรษที่ 21 ควรมีคุณสมบัติอย่างไร</span></div></div><div class="qgroup"><h3>🌈 3. สถานการณ์จำลองและการจัดการชั้นเรียน</h3><div class="qitem"><span class="qnum">1</span><span>ถ้าได้เป็นครูแล้วเกิดเหตุการณ์ต่าง ๆ จะรับมือและแก้ไขสถานการณ์อย่างไร</span></div><div class="qitem"><span class="qnum">2</span><span>ถ้าเด็กทะเลาะกันอยู่ และมีเด็กอีกคนกำลังจะเข้าไปห้องน้ำ คุณจะจัดการอย่างไร</span></div><div class="qitem"><span class="qnum">3</span><span>ถ้าเด็กคนหนึ่งวิ่งออกนอกห้อง จะช่วยเด็กและดูแลความปลอดภัยอย่างไร</span></div><div class="qitem"><span class="qnum">4</span><span>ถ้าเด็กไม่ยอมเข้าเรียนหรืออยากออกจากโรงเรียน จะทำอย่างไรให้เด็กอยากอยู่ต่อ</span></div><div class="qitem"><span class="qnum">5</span><span>ถ้าเด็กร้องไห้โดยไม่รู้สาเหตุ คุณจะแก้ไขสถานการณ์อย่างไร</span></div><div class="qitem"><span class="qnum">6</span><span>ถ้าเด็กดื้อหรือไม่ทำตามข้อตกลง จะจัดการอย่างไร</span></div><div class="qitem"><span class="qnum">7</span><span>ถ้าได้เป็นครู จะจัดการเรียนการสอนอย่างไรให้เด็กสนใจ</span></div><div class="qitem"><span class="qnum">8</span><span>ถ้าสมมติว่าเราเป็นครูปฐมวัย อยากจะพัฒนาเด็กไหม และจะพัฒนาอย่างไร</span></div><div class="qitem"><span class="qnum">9</span><span>ถ้าเด็กไม่เข้าใจบทเรียน จะปรับวิธีสอนอย่างไร</span></div></div><div class="qgroup"><h3>✨ 4. ประสบการณ์ ความสามารถ และแฟ้มสะสมผลงาน</h3><div class="qitem"><span class="qnum">1</span><span>ไปฝึกงาน ไปฝึกอะไรมาบ้าง</span></div><div class="qitem"><span class="qnum">2</span><span>ฝึกงานเป็นของวิชาหรือโรงเรียนจัดให้</span></div><div class="qitem"><span class="qnum">3</span><span>คนที่ฝึกสายวิทย์สุขภาพเขาไปทำอะไร ได้ดูแลคนไข้ไหม</span></div><div class="qitem"><span class="qnum">4</span><span>ที่บอกว่าไปฝึกประสบการณ์นี้ มีสื่อการสอนอะไรบ้าง</span></div><div class="qitem"><span class="qnum">5</span><span>มีความสามารถพิเศษอะไร แล้วจะนำไปจัดการเรียนการสอนสำหรับเด็กอนุบาลและเด็กประถมได้อย่างไร</span></div><div class="qitem"><span class="qnum">6</span><span>เต้นเป็นหรือร้องเพลงเป็นไหม (อาจให้แสดง)</span></div><div class="qitem"><span class="qnum">7</span><span>เล่านิทาน (เล่าแบบน่ารักสดใส)</span></div><div class="qitem"><span class="qnum">8</span><span>จุดเด่นจุดด้อยของตัวเอง</span></div><div class="qitem"><span class="qnum">9</span><span>มีความถนัดอะไรและสามารถปรับใช้ในการสอนของปฐมวัยและประถมศึกษาอย่างไร</span></div><div class="qitem"><span class="qnum">10</span><span>คำถามเกี่ยวกับผลงานหรือกิจกรรมที่ใส่ไว้ในพอร์ต</span></div></div><div class="qgroup"><h3>🌻 5. ความรู้รอบตัวและคำถามทั่วไป</h3><div class="qitem"><span class="qnum">1</span><span>จังหวัดหนองบัวลำภูมีอะไรเด่น รู้ประวัติศาสตร์สำคัญหรือไม่</span></div><div class="qitem"><span class="qnum">2</span><span>ผู้ว่าราชการจังหวัดคือใคร</span></div><div class="qitem"><span class="qnum">3</span><span>ข่าวสารบ้านเมืองปัจจุบัน</span></div><div class="qitem"><span class="qnum">4</span><span>อาจมีคำถามเกี่ยวกับจังหวัดขอนแก่นด้วย</span></div><div class="qitem"><span class="qnum">5</span><span>เกี่ยวกับ AI (อาจจะมี)</span></div><div class="qitem"><span class="qnum">6</span><span>ถ้าได้เป็นครู จะใช้ประสบการณ์ทางวิชาชีพครูไปพัฒนานักเรียนอย่างไร</span></div><div class="qitem"><span class="qnum">7</span><span>ถามเกี่ยวกับห้องเรียนพิเศษ</span></div><div class="qitem"><span class="qnum">8</span><span>ถามเกี่ยวกับการฝึกประสบการณ์และการใช้สื่อการสอน</span></div></div><div class="qhint">💡 <b>คำแนะนำ:</b> คำถามเหล่านี้เป็นแนวทางฝึกซ้อม ไม่ใช่ข้อสอบจริงที่ยืนยันว่าจะออกทุกข้อ ควรตอบด้วยความเข้าใจ ยกตัวอย่างจากประสบการณ์ของตนเอง และศึกษาข้อมูลคณะ/มหาวิทยาลัยจากแหล่งทางการก่อนวันสัมภาษณ์</div></div><div class="qempty" id="qempty">ไม่พบคำถามที่ค้นหา ลองใช้คำสั้น ๆ อีกครั้งนะคะ 💗</div></section><div class="empty" id="empty">🥺 ไม่พบรายชื่อที่ค้นหา ลองพิมพ์ใหม่อีกครั้งนะคะ</div>
+<p class="note">กดปุ่ม “ติดต่อพี่...” เพื่อเปิดโปรไฟล์ Instagram ของพี่บัดดี้ในแท็บใหม่ 💌<br>ECE06 Club · A little support, A big dream ♡</p>
+</main>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let count=0;cards.forEach(c=>{const show=c.dataset.search.toLowerCase().includes(q);c.style.display=show?'':'none';if(show)count++});empty.style.display=count?'none':'block'});
+const buddyView=document.getElementById('buddyView'), questionView=document.getElementById('questionView');
+const showBuddies=document.getElementById('showBuddies'), showQuestions=document.getElementById('showQuestions');
+function switchView(isQuestions){buddyView.classList.toggle('active',!isQuestions);questionView.classList.toggle('active',isQuestions);showBuddies.classList.toggle('active',!isQuestions);showQuestions.classList.toggle('active',isQuestions);window.scrollTo({top:0,behavior:'smooth'});}
+showBuddies.addEventListener('click',()=>switchView(false));
+showQuestions.addEventListener('click',()=>switchView(true));
+const questionSearch=document.getElementById('questionSearch'), qitems=[...document.querySelectorAll('.qitem')], qgroups=[...document.querySelectorAll('.qgroup')], qempty=document.getElementById('qempty');
+questionSearch.addEventListener('input',()=>{const q=questionSearch.value.trim().toLowerCase();let count=0;qitems.forEach(item=>{const show=item.textContent.toLowerCase().includes(q);item.style.display=show?'':'none';if(show)count++});qgroups.forEach(group=>{group.style.display=[...group.querySelectorAll('.qitem')].some(item=>item.style.display!=='none')?'':'none'});qempty.style.display=count?'none':'block';});
+</script></body></html>
